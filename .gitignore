@@ -1,0 +1,26 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]serSettings/
+[Bb]uild/
+[Bb]uilds/
+[Mm]emoryCaptures/
+
+# Rider
+.idea/
+
+# Visual Studio
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
