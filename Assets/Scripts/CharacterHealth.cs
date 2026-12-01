@@ -1,18 +1,81 @@
-using System.Collections;
-using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public class CharacterHealth : MonoBehaviour
+public class Player
 {
-    // Start is called before the first frame update
-    void Start()
+    private int maxHealth = 100;
+    private int currentHealth;
+   
+    public bool IsDead
     {
-        
+        get
+        {
+            if(currentHealth == 0) return true;
+            return false;
+        }
+    }
+    
+
+    public int MaxHealth
+    {
+        get {return maxHealth;} 
     }
 
-    // Update is called once per frame
-    void Update()
+    public int CurrentHealth
     {
-        
+        get {return currentHealth;}
+        set
+        {
+            if (value < 0) currentHealth = 0;
+            else if (value > maxHealth) currentHealth = maxHealth;
+            else currentHealth = value;
+        }
+    }
+    public void TakeDamage(int damage)
+    {
+        if (damage <= 0) return;
+        CurrentHealth -= damage;
+    }
+
+    public void Heal(int amount)
+    {
+        if(amount <= 0) return;
+        CurrentHealth += amount;
+    }
+}
+public class CharacterHealth
+{
+    private Player player;
+    private int damage = 30;
+    private int regainHealthLev = 20;
+    private bool playerDied = false;
+  
+    public void Awake()
+    {
+        player = new Player();
+    }
+
+    private void Start()
+    {
+        player.CurrentHealth = player.MaxHealth;
+    }
+    
+    public void MakeDamage()
+    {
+        player.TakeDamage(damage);
+        playerIsDead();
+    }
+
+    public void RegainHealth()
+    {
+        player.Heal(regainHealthLev);
+    }
+
+    private void playerIsDead()
+    {
+        if (player.IsDead)
+        {
+            playerDied = true;
+        }
     }
 }
