@@ -3,9 +3,15 @@ using UnityEngine;
 
 public class Player
 {
-    private int maxHealth = 100;
+    private int maxHealth;
     private int currentHealth;
-   
+
+    public Player()
+    {
+        maxHealth = 100;
+        currentHealth = maxHealth;
+    }
+    
     public bool IsDead
     {
         get
@@ -43,6 +49,9 @@ public class Player
         CurrentHealth += amount;
     }
 }
+
+
+
 public class CharacterHealth
 {
     private Player player;
