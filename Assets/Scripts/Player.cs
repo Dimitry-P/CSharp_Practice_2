@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace ActionsOfPlayer
 {
@@ -6,14 +7,17 @@ namespace ActionsOfPlayer
     {
         private int maxHealth;
         private int currentHealth;
-        public event Action<int> HealthChanged;
+        private Weapon _weapon;
+       
 
-        public Player()
+        public Player(Weapon weapon)
         {
             maxHealth = 100;
             currentHealth = maxHealth;
+            _weapon = weapon;
         }
-    
+       
+        
         public bool IsDead => currentHealth == 0;
    
     
@@ -28,11 +32,9 @@ namespace ActionsOfPlayer
             get {return currentHealth;}
             set
             {
-                int oldHealth = currentHealth;
                 if (value < 0) currentHealth = 0;
                 else if (value > maxHealth) currentHealth = maxHealth;
                 else currentHealth = value;
-                if(oldHealth != currentHealth)HealthChanged?.Invoke(currentHealth);
             }
         }
         public void TakeDamage(int damage)
@@ -45,6 +47,20 @@ namespace ActionsOfPlayer
         {
             if(amount <= 0 || IsDead) return;
             CurrentHealth += amount;
+        }
+
+        public void Attack(Enemy enemy)
+        {
+            if(enemy == null){
+                Debug.Log("Enemy is null");
+                return;
+            } 
+            if (_weapon == null)
+            {
+                Debug.Log("Weapon is Broken!");
+                return;
+            } 
+            _weapon.Attack(enemy);
         }
     }
 }
